@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Please cite the archived note and Lean proof."
+title: "Two 3-alternating functions with no 3-alternating coupling"
+authors:
+  - family-names: Silver
+    given-names: David H.
+    orcid: "https://orcid.org/0000-0002-3071-304X"
+    affiliation: Remiza
+version: "1.0.0"
+date-released: "2026-12-28"
+doi: "10.5281/zenodo.25735610"
+repository-code: "https://github.com/silverdavi/k-alternating-coupling"
+license: MIT
