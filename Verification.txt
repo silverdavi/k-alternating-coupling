@@ -2,16 +2,21 @@ Toolchain and dependency
 Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
 Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
 Source digests (SHA-256)
-fbfed2d95c1a0f9a80cf0a5a64cca1c9b5514c7038080d45ad4a5845683d490f  AlternatingCoupling.lean
+6b24b684242b4743bbd72fb4d25b01968cf73f9a8aa53c27f5b02b19e2e0a1cb  AlternatingCoupling.lean
+b18951688c0deaeccf3e5d405ef182f61323cf6611712f52f4abab3b1dbe4bf9  Challenge.lean
 124173186aed4434d6f3bae815c89547e03be108284c2d9754a7e80d37c84127  check_certificate.py
-Elaboration
+1796751aba0c8af6df18d63f052fdda9322d49759f0dd034c58000ea1ef87a9d  comparator.json
+Solution axioms
 'Coupling.no_three_alternating_coupling' depends on axioms: [propext, Classical.choice, Quot.sound]
-Kernel replay
-replaying AlternatingCoupling
-Additional kernel replay
-replaying AlternatingCoupling
+Local comparison on macOS (sandbox disabled)
+Lean default kernel accepts the solution
+Your solution is okay!
 Arithmetic check
 All 240 positive multiples combined using exact integers.
 A nonnegative sum would be bounded above by -3029719305009820/3333
 Finite certificate passed.
+Kernel replay
+replaying AlternatingCoupling
+Additional kernel replay
+replaying AlternatingCoupling
 All checks passed

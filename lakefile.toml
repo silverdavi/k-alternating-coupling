@@ -4,7 +4,6 @@ defaultTargets = ["AlternatingCoupling"]
 
 [leanOptions]
 autoImplicit = false
-warningAsError = true
 
 [[require]]
 name = "mathlib"
@@ -13,3 +12,6 @@ rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
 
 [[lean_lib]]
 name = "AlternatingCoupling"
+
+[[lean_lib]]
+name = "Challenge"

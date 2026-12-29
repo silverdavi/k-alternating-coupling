@@ -1,0 +1,85 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "Two 3-alternating functions with no 3-alternating coupling"
+  description: >
+    There are nonnegative 3-alternating set functions vanishing at the empty set
+    on ground sets of sizes 4 and 10,000 for which no 3-alternating real-valued
+    joint set function has the prescribed cylinder values. The joint function
+    is unrestricted apart from third alternation, normalization, nonnegativity
+    and the two cylinder identities. This gives a negative answer at k = 3 to
+    the universal question in Section 5, Problem 1 of Matroid Products via
+    Submodular Coupling. The proof reduces the obstruction to sixteen cells
+    and checks a finite certificate of 240 third-order inequalities.
+  authors: ["David H. Silver"]
+  responsible_maintainers: ["David H. Silver"]
+  license: "MIT"
+sources:
+  - title: "Two 3-alternating functions with no 3-alternating coupling"
+    authors: ["David H. Silver"]
+    id: "https://doi.org/10.5281/zenodo.25735610"
+    type: "original-proof"
+    relationship: "other"
+    note: >
+      The standalone Lean formalization and accompanying note first presented
+      this result together in version 1.0.0 of this repository. The submission
+      adds module headers, a separate challenge and verification metadata.
+  - title: "Matroid Products via Submodular Coupling"
+    authors: ["Kristóf Bérczi", "Boglárka Gehér", "András Imolay", "László Lovász", "Balázs Maga", "Tamás Schwarcz"]
+    id: "https://doi.org/10.19086/aic.2026.11"
+    type: "paper"
+    location: "Sections 1.1, 2 and 3.4, and Section 5, Problem 1 (page 30)"
+    relationship: "background"
+    note: "Source of the definitions and open question. Theorem 3.18 assumes a coverage input."
+    author_endorsement: "not-contacted"
+  - title: "Finite-order monotonicity of rectangular Möbius products"
+    authors: ["Sam Vaseghi"]
+    id: "https://doi.org/10.5281/zenodo.25243939"
+    type: "paper"
+    relationship: "background"
+    note: "Related work on a specified product. The counterexample excludes every choice of coupling."
+    author_endorsement: "not-contacted"
+related_formalizations:
+  - id: "https://github.com/silverdavi/k-alternating-coupling/tree/f7bdd2cdfe9799230cee72266f76e24bf429d2c3"
+    relationship: "other"
+    note: "The first release of the same proof. Its mathematical declarations and proof terms are unchanged in the source."
+  - id: "https://github.com/google-deepmind/formal-papers-2024/tree/8c34f76dd2f3b34eb1690de3e4c723a8941a48f1/arxiv/2411.02197"
+    relationship: "independent"
+    note: "Formalizes the background paper including its positive coverage case. No code from it is imported here."
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05D05", "90C27"]
+status:
+  scope: "AlternatingCoupling.lean"
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+    - declaration: "Coupling.no_three_alternating_coupling"
+      file: "AlternatingCoupling.lean"
+      comparator_config: "comparator.json"
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      sorry_count: 0
+automation:
+  methods:
+    - method: "agent"
+      framework: "OpenAI Codex"
+      tool_setup: "Lean 4.36.0, Mathlib, Lake Comparator and Python exact arithmetic"
+  notes: >
+    Under David H. Silver's direction, OpenAI Codex and supporting AI agents
+    explored constructions, found the example, developed the finite certificate,
+    wrote the proof and prepared the note. The certificate is embedded and
+    verified by Lean kernel reduction. A separate Python checker recomputes
+    orbit representatives using the same weights and masks.
+review:
+  status: "agent-reviewed"
+  reviewers: ["OpenAI Codex (GPT-6.3 Astra)", "Claude Fable"]
+  notes: >
+    Two separate AI reviews checked the first release's mathematics and
+    correspondence with the formal statement. One independently recomputed
+    the full coefficient balance. The other reconstructed the reduction and
+    checked selected coefficients. No independent human peer review is claimed.
+    The module version builds locally and passes a local Comparator check with
+    the default Lean kernel on macOS without Linux sandboxing. The single
+    deliberate hole in Challenge.lean states the comparison target.
+    The result does not address individual fixed orders above three.

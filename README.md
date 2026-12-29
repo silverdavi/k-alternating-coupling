@@ -48,9 +48,11 @@ The project pins Lean 4.36.0 and Mathlib at `fc4f59e577feb1a4956671bc04ac18aaaf8
 - `Coupling.no_three_alternating_coupling` states the existential result with the eight-term inequality and precisely the two families of cylinder equations. The file ends with an axiom check. The only dependencies are `propext`, `Classical.choice` and `Quot.sound`.
 - [The Python checker](check_certificate.py) needs Python 3.10+ and the standard library. It uses the weights and masks from the Lean file but recomputes the orbits independently. It checks the finite inequality and final bound. Lean also checks the reduction to the grid.
 
-See [the verification log](Verification.txt) for the source digests and local checks.
+## Palomar verification
 
-Lake 4.36 may recommend adding a `module` header when building this file. The checked source uses the traditional import format.
+[Challenge.lean](Challenge.lean) independently states the result. Its one intentional `sorry` marks the theorem that [Comparator](comparator.json) checks against the proof in [AlternatingCoupling.lean](AlternatingCoupling.lean). The proof does not import the challenge. Run `lake comparator` on Linux with Bubblewrap available.
+
+The [archived release](https://github.com/silverdavi/k-alternating-coupling/tree/v1.0.0) contains the original note and proof. The verification revision adds the Lean module header, public export annotations, an independent statement and Palomar configuration. See [the verification log](Verification.txt) for the checks on this revision.
 
 ## Related work and provenance
 

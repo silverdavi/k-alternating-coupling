@@ -1,0 +1,6 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "AlternatingCoupling",
+  "theorem_names": ["Coupling.no_three_alternating_coupling"],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
+}
